@@ -16,9 +16,9 @@ R"(
 
 // Main entry point of the kernel. This is the upper-triangular version.
 #if RELAX_WORKGROUP_SIZE == 1
-  __kernel
+  __kernel SUBGROUP_SIZE_ATTRIBUTE
 #else
-  __kernel __attribute__((reqd_work_group_size(MDIMC, NDIMC, 1)))
+  __kernel __attribute__((reqd_work_group_size(MDIMC, NDIMC, 1))) SUBGROUP_SIZE_ATTRIBUTE
 #endif
 void XgemmUpper(const int kSizeN, const int kSizeK,
                 const real_arg arg_alpha,
@@ -56,9 +56,9 @@ void XgemmUpper(const int kSizeN, const int kSizeK,
 
 // Main entry point of the kernel. This is the lower-triangular version.
 #if RELAX_WORKGROUP_SIZE == 1
-  __kernel
+  __kernel SUBGROUP_SIZE_ATTRIBUTE
 #else
-  __kernel __attribute__((reqd_work_group_size(MDIMC, NDIMC, 1)))
+  __kernel __attribute__((reqd_work_group_size(MDIMC, NDIMC, 1))) SUBGROUP_SIZE_ATTRIBUTE
 #endif
 void XgemmLower(const int kSizeN, const int kSizeK,
                 const real_arg arg_alpha,
@@ -100,9 +100,9 @@ void XgemmLower(const int kSizeN, const int kSizeK,
 
 // Main entry point of the kernel. This is the regular full version.
 #if RELAX_WORKGROUP_SIZE == 1
-  __kernel
+  __kernel SUBGROUP_SIZE_ATTRIBUTE
 #else
-  __kernel __attribute__((reqd_work_group_size(MDIMC, NDIMC, 1)))
+  __kernel __attribute__((reqd_work_group_size(MDIMC, NDIMC, 1))) SUBGROUP_SIZE_ATTRIBUTE
 #endif
 void Xgemm(const int kSizeM, const int kSizeN, const int kSizeK,
            const real_arg arg_alpha,
