@@ -1,4 +1,5 @@
 Development version (next version)
+- Fixed wrong GEMMK=1 results on Intel GPUs when the compiler picked a sub-group size other than the assumed 8
 - Fix the CUDA backend build
 - Fixes a compiler warning in the tuner
 - Fixes compilation issue in the clBLAS test wrapper

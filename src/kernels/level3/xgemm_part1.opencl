@@ -124,7 +124,9 @@ R"(
 // Intel subgroups (https://www.khronos.org/registry/OpenCL/extensions/intel/cl_intel_subgroups.html)
 #if USE_SUBGROUP_SHUFFLING == 1 && SUBGROUP_SHUFFLING_INTEL == 1
   #pragma OPENCL EXTENSION cl_intel_subgroups: enable
-  #define SUBGROUP_SIZE 8              // Assumes subgroup size is always 8 on Intel GPUs
+  #ifndef SUBGROUP_SIZE
+    #define SUBGROUP_SIZE 8            // Intel sub-group size (8 or 16), see SUBGROUP_SIZE_ATTRIBUTE
+  #endif
 #endif
 
 // NVIDIA warps as subgroups using inline PTX (https://docs.nvidia.com/cuda/inline-ptx-assembly/index.html)
@@ -137,6 +139,13 @@ R"(
 #if NWI != SUBGROUP_SIZE || MDIMC < SUBGROUP_SIZE
   #undef USE_SUBGROUP_SHUFFLING
   #define USE_SUBGROUP_SHUFFLING 0     // Disables subgroups in case the assumptions don't hold
+#endif
+
+// The GEMMK == 1 shuffling code assumes the sub-group size is SUBGROUP_SIZE: ask the Intel compiler for it
+#if GEMMK == 1 && USE_SUBGROUP_SHUFFLING == 1 && SUBGROUP_SHUFFLING_INTEL == 1 && defined(cl_intel_required_subgroup_size)
+  #define SUBGROUP_SIZE_ATTRIBUTE __attribute__((intel_reqd_sub_group_size(SUBGROUP_SIZE)))
+#else
+  #define SUBGROUP_SIZE_ATTRIBUTE
 #endif
 
 // =================================================================================================
