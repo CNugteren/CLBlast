@@ -43,6 +43,10 @@ constexpr auto kArgVerbose = "verbose";
 template <typename T>
 bool IsCloseToZero(const T value);
 
+// Adds a real value to a scalar. Half-precision scalars are stored as integers, so they can't be added directly.
+template <typename T>
+T AddToScalar(const T scalar, const double value);
+
 // =================================================================================================
 
 // Structure containing all possible buffers for test clients

@@ -52,6 +52,22 @@ bool IsCloseToZero(const double2 value) {
 
 // =================================================================================================
 
+// Adds a real value to a scalar
+template <typename T>
+T AddToScalar(const T scalar, const double value) {
+  return scalar + Constant<T>(value);
+}
+template float AddToScalar<float>(const float, const double);
+template double AddToScalar<double>(const double, const double);
+template float2 AddToScalar<float2>(const float2, const double);
+template double2 AddToScalar<double2>(const double2, const double);
+template <>
+half AddToScalar(const half scalar, const double value) {
+  return FloatToHalf(HalfToFloat(scalar) + static_cast<float>(value));
+}
+
+// =================================================================================================
+
 // Performs a complex conjugate if complex
 template <typename T>
 T ComplexConjugate(const T value) {

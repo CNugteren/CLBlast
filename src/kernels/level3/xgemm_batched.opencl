@@ -21,14 +21,14 @@ R"(
   __kernel __attribute__((reqd_work_group_size(MDIMC, NDIMC, 1))) SUBGROUP_SIZE_ATTRIBUTE
 #endif
 void XgemmBatched(const int kSizeM, const int kSizeN, const int kSizeK,
-                  const __constant real_arg* arg_alphas,
-                  const __constant real_arg* arg_betas,
+                  const __constant real* arg_alphas,
+                  const __constant real* arg_betas,
                   const __global realM* restrict agm, const int a_one, const int a_two,
                   const __global realN* restrict bgm, const int b_one, const int b_two,
                   __global realM* cgm, const int c_one, const int c_two) {
   const int batch = get_group_id(2);
-  const real alpha = GetRealArg(arg_alphas[batch]);
-  const real beta = GetRealArg(arg_betas[batch]);
+  const real alpha = arg_alphas[batch];
+  const real beta = arg_betas[batch];
 
   // Sets the offsets
   const int a_offset = batch * a_one * a_two;
