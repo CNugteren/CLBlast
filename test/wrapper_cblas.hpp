@@ -363,8 +363,7 @@ void cblasXamax(const size_t n, std::vector<unsigned int>& imax_buffer, const si
 void cblasXamax(const size_t n, std::vector<unsigned int>& imax_buffer, const size_t imax_offset,
                 const std::vector<half>& x_buffer, const size_t x_offset, const size_t x_inc) {
   auto x_buffer_bis = HalfToFloatBuffer(x_buffer);
-  auto imax_buffer_bis = imax_buffer;
-  cblasXamax(n, imax_buffer_bis, imax_offset, x_buffer_bis, x_offset, x_inc);
+  cblasXamax(n, imax_buffer, imax_offset, x_buffer_bis, x_offset, x_inc);
 }
 
 // =================================================================================================
