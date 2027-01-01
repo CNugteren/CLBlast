@@ -22,7 +22,7 @@ R"(
   __kernel __attribute__((reqd_work_group_size(MDIMCD, NDIMCD, 1)))
 #endif
 void XgemmDirectBatchedNN(const int kSizeM, const int kSizeN, const int kSizeK,
-                          const __constant real_arg* arg_alphas, const __constant real_arg* arg_betas,
+                          const __constant real* arg_alphas, const __constant real* arg_betas,
                           const __global realMD* restrict agm, const __constant int* a_offsets, const int a_ld,
                           const __global realND* restrict bgm, const __constant int* b_offsets, const int b_ld,
                           __global real* cgm, const __constant int* c_offsets, const int c_ld,
@@ -47,7 +47,7 @@ void XgemmDirectBatchedNN(const int kSizeM, const int kSizeN, const int kSizeK,
   __kernel __attribute__((reqd_work_group_size(MDIMCD, NDIMCD, 1)))
 #endif
 void XgemmDirectBatchedNT(const int kSizeM, const int kSizeN, const int kSizeK,
-                          const __constant real_arg* arg_alphas, const __constant real_arg* arg_betas,
+                          const __constant real* arg_alphas, const __constant real* arg_betas,
                           const __global realMD* restrict agm, const __constant int* a_offsets, const int a_ld,
                           const __global realND* restrict bgm, const __constant int* b_offsets, const int b_ld,
                           __global real* cgm, const __constant int* c_offsets, const int c_ld,
@@ -72,7 +72,7 @@ void XgemmDirectBatchedNT(const int kSizeM, const int kSizeN, const int kSizeK,
   __kernel __attribute__((reqd_work_group_size(MDIMCD, NDIMCD, 1)))
 #endif
 void XgemmDirectBatchedTN(const int kSizeM, const int kSizeN, const int kSizeK,
-                          const __constant real_arg* arg_alphas, const __constant real_arg* arg_betas,
+                          const __constant real* arg_alphas, const __constant real* arg_betas,
                           const __global realMD* restrict agm, const __constant int* a_offsets, const int a_ld,
                           const __global realND* restrict bgm, const __constant int* b_offsets, const int b_ld,
                           __global real* cgm, const __constant int* c_offsets, const int c_ld,
@@ -97,7 +97,7 @@ void XgemmDirectBatchedTN(const int kSizeM, const int kSizeN, const int kSizeK,
   __kernel __attribute__((reqd_work_group_size(MDIMCD, NDIMCD, 1)))
 #endif
 void XgemmDirectBatchedTT(const int kSizeM, const int kSizeN, const int kSizeK,
-                          const __constant real_arg* arg_alphas, const __constant real_arg* arg_betas,
+                          const __constant real* arg_alphas, const __constant real* arg_betas,
                           const __global realMD* restrict agm, const __constant int* a_offsets, const int a_ld,
                           const __global realND* restrict bgm, const __constant int* b_offsets, const int b_ld,
                           __global real* cgm, const __constant int* c_offsets, const int c_ld,
